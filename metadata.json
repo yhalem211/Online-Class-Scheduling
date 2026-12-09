@@ -1,0 +1,6 @@
+{
+  "name": "DMU Online Class Scheduling",
+  "description": "Online Class Scheduling System for Debre Markos University (Burie Campus) with role-based admin, department head, and public schedule portals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

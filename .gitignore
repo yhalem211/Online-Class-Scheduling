@@ -1,8 +1,8 @@
 node_modules/
-**/node_modules/
-.env
-.env.*
-*.log
+build/
+dist/
+coverage/
 .DS_Store
-Thumbs.db
-vendor/
+*.log
+.env*
+!.env.example
