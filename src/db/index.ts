@@ -12,13 +12,20 @@ export const createPool = () => {
     const sqlHost = process.env.SQL_HOST || '';
     const isUnixSocket = sqlHost.startsWith('/');
     const isLocalHost = sqlHost === 'localhost' || sqlHost === '127.0.0.1';
+    const parsedPort = Number(process.env.SQL_PORT);
+    const port = isUnixSocket
+      ? 5432
+      : Number.isInteger(parsedPort) && parsedPort > 0 && parsedPort <= 65535
+      ? parsedPort
+      : 5432;
     const useSsl =
-      process.env.SQL_SSL === 'true' ||
-      (!isUnixSocket && !isLocalHost && process.env.SQL_SSL !== 'false' && Boolean(sqlHost));
+      !isUnixSocket &&
+      (process.env.SQL_SSL === 'true' ||
+        (!isLocalHost && process.env.SQL_SSL !== 'false' && Boolean(sqlHost)));
 
     global._postgresPool = new Pool({
       host: sqlHost,
-      port: process.env.SQL_PORT ? Number(process.env.SQL_PORT) : 5432,
+      port,
       user: process.env.SQL_USER,
       password: process.env.SQL_PASSWORD,
       database: process.env.SQL_DB_NAME,
