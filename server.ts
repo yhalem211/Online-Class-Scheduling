@@ -30,7 +30,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`DMU Online Class Scheduling server listening on http://0.0.0.0:${PORT}`);
+    console.log(`Online Class Scheduling server listening on http://0.0.0.0:${PORT}`);
   });
 }
 

@@ -45,7 +45,7 @@ function AppRouter() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-100 text-slate-600 font-medium">
-        Loading DMU Online Class Scheduling...
+        Loading Online Class Scheduling...
       </div>
     );
   }

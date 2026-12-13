@@ -70,7 +70,7 @@ export function PortalLayout({
           <div className="flex items-center gap-3">
             <img
               src="/image/DMUlog.png"
-              alt="DMU Logo"
+              alt="University Logo"
               className="w-12 h-12 object-contain rounded-full bg-white p-1 shadow cursor-pointer"
               onClick={() => navigate(isAdmin ? '/admin' : isDeptHead ? '/dept-head' : '/files')}
             />
