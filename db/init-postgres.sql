@@ -130,7 +130,7 @@ CREATE TABLE IF NOT EXISTS stored_files (
 -- Seed initial DMU data
 INSERT INTO users (user_id, username, password_hash, email, full_name, role, department_id, department, is_active, employee_id) VALUES
 (5, 'dessie', '$2y$10$S03gB8PsJy7nHEMmSN2tMOyuR5sX3IJLZw5EdYCP4dfoLOS0JChsC', 'awekedessie250@gmail.com', 'dessie aweke', 'admin', NULL, '', 1, 'dmu1405913'),
-(6, 'yhalem', '$2y$10$tWoz1kYOsVKpinjSTCOxaOH8VqxJXcLUPfd2NgESYDcfqT7QgEFuK', 'yhalemayalu@gmail.com', 'yhalem ayalu', 'dept_head', 7, 'Computer Science', 1, 'dmu1405314'),
+(6, 'yhalem', '$2y$10$tWoz1kYOsVKpinjSTCOxaOH8VqxJXcLUPfd2NgESYDcfqT7QgEFuK', 'yhalemayalu@gmail.com', 'yhalem ayalu', 'admin', NULL, '', 1, 'dmu1405314'),
 (7, 'shibeshi', '$2y$10$1Xla6npid.z9PJsU.GppaO1/yuKZIRK4/7tkOrDaZaYzD54LlU7hC', 'bosstikva27@gmail.com', 'shibeshi tadele', 'dept_head', 10, 'Management', 1, 'dmu140567'),
 (25, 'kidu', '$2y$10$0U1pKqsrgvWu9oAR3dEqvuxP0Qnopr6H4Vkp2P6hAmgQMtW49c7me', 'bosstikva2756@gmail.com', 'kidanemariam', 'dept_head', 25, 'Economics', 1, 'kdmu901')
 ON CONFLICT (user_id) DO NOTHING;

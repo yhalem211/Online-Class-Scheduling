@@ -3,7 +3,7 @@ import type { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import dotenv from 'dotenv';
 import { and, asc, desc, eq, inArray, ne, or } from 'drizzle-orm';
-import { db } from './db/index.ts';
+import { db, describeDbError } from './db/index.ts';
 import {
   academicDates,
   batchCourseAssignments,
@@ -369,7 +369,9 @@ export function createApp(): express.Express {
       });
     } catch (error) {
       console.error('Login error:', error);
-      res.status(500).json({ error: 'Unable to sign in right now. Please try again.' });
+      res
+        .status(500)
+        .json({ error: describeDbError(error, 'Unable to sign in right now. Please try again.') });
     }
   });
 
@@ -669,7 +671,7 @@ export function createApp(): express.Express {
       res.json({ departments: rows });
     } catch (error) {
       console.error('Public departments error:', error);
-      res.status(500).json({ error: 'Failed to load departments.' });
+      res.status(500).json({ error: describeDbError(error, 'Failed to load departments.') });
     }
   });
 
