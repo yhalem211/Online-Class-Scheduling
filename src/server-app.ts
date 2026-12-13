@@ -62,6 +62,26 @@ function formatTs(val: Date | string): string {
   return val instanceof Date ? val.toISOString().slice(0, 19).replace('T', ' ') : String(val);
 }
 
+function normalizeRole(rawRole: string | null | undefined): UserRole {
+  const normalized = (rawRole || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+  if (
+    normalized === 'admin' ||
+    normalized === 'administrator' ||
+    normalized === 'system_admin' ||
+    normalized === 'super_admin' ||
+    normalized === 'superadmin'
+  ) {
+    return 'admin';
+  }
+  if (normalized === 'dept_head' || normalized === 'department_head' || normalized === 'head') {
+    return 'dept_head';
+  }
+  if (normalized === 'instructor' || normalized === 'student' || normalized === 'user') {
+    return normalized;
+  }
+  return 'user';
+}
+
 function mapUserRow(row: typeof users.$inferSelect): User {
   return {
     user_id: row.user_id,
@@ -70,7 +90,7 @@ function mapUserRow(row: typeof users.$inferSelect): User {
     password_hash: row.password_hash,
     email: row.email,
     full_name: row.full_name,
-    role: row.role as UserRole,
+    role: normalizeRole(row.role),
     department_id: row.department_id,
     department: row.department,
     created_at: formatTs(row.created_at),
